@@ -1,0 +1,55 @@
+@startuml
+top to bottom direction
+skinparam dpi 145
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam ArrowColor #36576C
+skinparam rectangleBorderColor #337477
+skinparam rectangleBackgroundColor #EAF6F4
+skinparam packageStyle rectangle
+
+title Africa Delivery • Наблюдаемость в одной стране
+
+rectangle "Проверки из двух сетей\nКаталог и платёжный API" as probe
+
+rectangle "Мобильное приложение\nВремя до первого товара" as mobile
+
+rectangle "Модульный монолит Go\nAPI, обработчики и адаптеры" as app
+
+rectangle "PostgreSQL и узлы\nЭкспортёры метрик" as db
+
+rectangle "OpenTelemetry Collector\nФильтрация и выборка" as ot
+
+rectangle "Prometheus\nМетрики и правила" as prom #D6E7F6
+
+rectangle "Loki\nЛоги" as logs #D6E7F6
+
+rectangle "Jaeger\nТрассировки" as traces #D6E7F6
+
+rectangle "Grafana\nSLI и бюджет ошибок" as dash
+
+rectangle "Alertmanager" as am #FFF0DA
+
+rectangle "Дежурный инженер" as oncall #FFF0DA
+
+mobile --> app : замеры
+app --> ot : OTLP
+
+probe --> prom : результат
+db --> prom : нагрузка
+
+ot --> prom : метрики
+ot --> logs : события
+ot --> traces : спаны
+
+prom --> dash
+logs --> dash
+traces --> dash
+
+prom --> am : алерты
+am --> oncall : вызов
+
+dash --> oncall : диагностика
+
+@enduml
