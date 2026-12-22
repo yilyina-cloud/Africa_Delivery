@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+skinparam dpi 145
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam usecaseBackgroundColor #EAF6F4
+skinparam usecaseBorderColor #24776D
+skinparam ArrowColor #416477
+skinparam linetype polyline
+title Africa Delivery • Сценарии пилота
+actor "Продавец" as S
+actor "Оператор" as O
+actor "Покупатель" as B
+actor "Руководство" as R
+rectangle "Africa Delivery" {
+ usecase "Передать товары\nна публикацию" as list
+ usecase "Проверить продавца\nи опубликовать товары" as verify
+ usecase "Найти и выбрать товар" as find
+ usecase "Оформить заказ" as order
+ usecase "Оплатить заказ" as pay
+ usecase "Узнать статус заказа\nв личном кабинете" as status
+ usecase "Получить уведомление" as msg
+ usecase "Передать оплаченный\nзаказ в доставку" as ship
+ usecase "Проверить выплату" as settle
+ usecase "Разобрать спорный платёж" as dispute
+ usecase "Посмотреть регистрации,\nзаказы и выручку" as stats
+}
+actor "Платёжный провайдер" as P
+actor "Логистический партнёр" as L
+actor "Сервис уведомлений" as N
+S -- list
+S -- settle
+O -- verify
+O -- dispute
+O -- ship
+B -- find
+B -- order
+B -- pay
+B -- status
+B -- msg
+R -- stats
+pay -- P
+settle -- P
+dispute -- P
+ship -- L
+msg -- N
+@enduml

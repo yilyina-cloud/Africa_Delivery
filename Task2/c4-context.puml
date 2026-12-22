@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_TOP_DOWN()
+skinparam dpi 145
+title Africa Delivery • Контекст пилота
+Person(buyer, "Покупатель", "Выбирает и оплачивает товар")
+Person(seller, "Продавец", "Передаёт товары и получает выплаты")
+Person(ops, "Оператор", "Проверяет продавцов и спорные заказы")
+Person(ceo, "Руководство", "Контролирует продажи")
+System(ad, "Africa Delivery", "Маркетплейс Нигерии и Кении")
+System_Ext(mp, "M-Pesa", "Кения")
+System_Ext(fl, "Flutterwave", "Нигерия")
+System_Ext(ps, "Paystack", "Кандидат на замену")
+System_Ext(sb, "Sendbox", "Нигерия")
+System_Ext(sy, "Sendy", "Кения")
+System_Ext(wa, "WhatsApp Business API", "Сообщения")
+System_Ext(sms, "SMS/USSD-шлюз", "Мобильная сеть")
+Rel(buyer,ad,"Оформляет заказ")
+Rel(seller,ad,"Передаёт каталог")
+Rel(ops,ad,"Проверяет операции")
+Rel(ceo,ad,"Смотрит показатели")
+Rel(ad,mp,"Платежи и статусы")
+Rel(ad,fl,"Платежи и статусы")
+Rel(ad,ps,"Оценка API, вне MVP")
+Rel(ad,sb,"Заявки и статусы")
+Rel(ad,sy,"Заявки и статусы")
+Rel(ad,wa,"Уведомления")
+Rel(ad,sms,"SMS, позднее USSD")
+@enduml
