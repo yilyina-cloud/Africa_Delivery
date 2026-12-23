@@ -1,0 +1,60 @@
+@startuml
+
+skinparam dpi 145
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam nodeBackgroundColor #EFF6FA
+skinparam databaseBackgroundColor #D9F2EB
+skinparam ArrowColor #305875
+
+title Africa Delivery • Развёртывание для одной страны
+
+rectangle "Клиент своего рынка" as user
+
+rectangle "Региональный адрес API\nМаршрутизация и проверка доступности" as route
+
+node "Площадка A • Абуджа или Найроби" {
+
+    node "VM 1 и 2" as app {
+
+        component "Go × 2 и балансировка" as go
+
+    }
+
+    database "VM 3\nPostgreSQL Primary" as db
+
+    database "VM 4\nСинхронная реплика" as sync
+
+}
+
+node "Площадка B • Лагос или Момбаса" {
+
+    node "Резервная VM" {
+
+        component "Go • ожидание" as spare
+
+        database "PostgreSQL\nАсинхронная реплика" as dr
+
+    }
+
+}
+
+storage "Локальный архив\nКопии и WAL" as archive
+
+user --> route : HTTPS
+
+route --> go : штатно
+
+route ..> spare : после переключения
+
+go --> db : SQL
+
+db --> sync : синхронно
+
+db --> dr : асинхронно
+
+spare ..> dr : после повышения
+
+archive ..> dr : восстановление
+
+@enduml
