@@ -1,0 +1,55 @@
+@startuml
+!include <C4/C4_Container>
+
+skinparam dpi 145
+
+title Africa Delivery • Контейнеры пилота
+
+Person(user, "Пользователи", "Покупатель, продавец, оператор, руководство")
+
+Container(client, "Клиент", "Мобильное приложение", "Каталог и операции своего рынка")
+
+System_Ext(np, "Партнёры Нигерии", "Flutterwave, Sendbox, SMS, WhatsApp")
+
+System_Ext(kp, "Партнёры Кении", "M-Pesa, Sendy, SMS, WhatsApp")
+
+Boundary(ng, "Нигерия • Абуджа / Лагос") {
+
+    Container(n, "Africa Delivery NG", "Go", "Модульный монолит и Outbox")
+
+    ContainerDb(nd, "Данные NG", "PostgreSQL", "Заказы, платежи, согласия")
+
+    ContainerDb(nb, "Архив NG", "Хранилище объектов", "Копии и журналы WAL")
+
+    Container(nt, "Наблюдаемость NG", "OpenTelemetry и хранилища", "Локальная телеметрия")
+}
+
+Boundary(ke, "Кения • Найроби / Момбаса") {
+
+    Container(k, "Africa Delivery KE", "Go", "Модульный монолит и Outbox")
+
+    ContainerDb(kd, "Данные KE", "PostgreSQL", "Заказы, платежи, согласия")
+
+    ContainerDb(kb, "Архив KE", "Хранилище объектов", "Копии и журналы WAL")
+
+    Container(kt, "Наблюдаемость KE", "OpenTelemetry и хранилища", "Локальная телеметрия")
+}
+
+Rel(user,client,"Работают со своим рынком")
+
+Rel(client,n,"Запросы NG","HTTPS")
+Rel(client,k,"Запросы KE","HTTPS")
+
+Rel(n,np,"Разрешённые операции","HTTPS")
+Rel(k,kp,"Разрешённые операции","HTTPS")
+
+Rel(n,nd,"Чтение и запись","TLS")
+Rel(k,kd,"Чтение и запись","TLS")
+
+Rel(nd,nb,"Копии и WAL")
+Rel(kd,kb,"Копии и WAL")
+
+Rel(n,nt,"Метрики и события","OTLP")
+Rel(k,kt,"Метрики и события","OTLP")
+
+@enduml
