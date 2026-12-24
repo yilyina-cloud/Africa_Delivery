@@ -46,7 +46,7 @@
 
 [Финансовая модель TCO](Task2/tco-model.xlsx) · [План развития](Task5/roadmap.md) · [Реестр рисков](Task5/risk-register.md)
 
-## Исходные материалы и допущения
+## Исходные материалы и допущения 
 
 [Реестр входных материалов A1–A8](Task1/README.md) · [Реестр противоречий C01–C08](Task1/contradictions.md) · [Вопросы для согласования Q01–Q05](Task1/open-questions.md)
 
